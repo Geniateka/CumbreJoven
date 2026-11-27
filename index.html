@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101c44" />
+  <meta name="description" content="Cumbre Joven 2035: juego educativo de decisiones para estudiantes de nivel secundario." />
+  <title>Cumbre Joven 2035 · Juego de decisiones ONU</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cumbre Joven 2035, inicio">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span>
+        <strong>CUMBRE JOVEN</strong>
+        <small>2035 · Naciones Unidas</small>
+      </span>
+    </a>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Activar o desactivar sonidos">
+      <span aria-hidden="true">🔈</span><span class="sound-label">Sonido</span>
+    </button>
+  </header>
+
+  <main id="app" class="app-shell">
+    <!-- PANTALLA DE INICIO -->
+    <section class="screen intro-screen is-active" id="introScreen" aria-labelledby="gameTitle">
+      <div class="intro-copy">
+        <p class="eyebrow">SIMULACIÓN EDUCATIVA · NIVEL SECUNDARIO</p>
+        <h1 id="gameTitle">Tu voz.<br><span>El futuro en juego.</span></h1>
+        <p class="lead">
+          Sos representante juvenil en una cumbre de la ONU. Durante cinco crisis globales vas a tener que decidir qué propuestas apoyar, qué costos aceptar y qué consecuencias afrontar.
+        </p>
+
+        <div class="mission-card">
+          <span class="mission-icon" aria-hidden="true">🌐</span>
+          <div>
+            <strong>Tu misión</strong>
+            <p>Llegar a 2035 con una agenda climática ambiciosa, justa, apoyada socialmente y económicamente viable.</p>
+          </div>
+        </div>
+
+        <form class="player-form" id="playerForm">
+          <label>
+            <span>Alias de representante</span>
+            <input id="playerName" name="playerName" maxlength="22" placeholder="Ej.: Sol, Alex, Emi..." autocomplete="off" />
+          </label>
+          <label>
+            <span>Región que representás</span>
+            <select id="playerRegion" name="playerRegion">
+              <option value="América Latina y el Caribe">América Latina y el Caribe</option>
+              <option value="África">África</option>
+              <option value="Asia y el Pacífico">Asia y el Pacífico</option>
+              <option value="Europa">Europa</option>
+              <option value="América del Norte">América del Norte</option>
+              <option value="Pequeños Estados Insulares">Pequeños Estados Insulares</option>
+            </select>
+          </label>
+          <button class="primary-btn" type="submit">
+            Ingresar a la cumbre <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="intro-art" aria-label="Ilustración abstracta de una asamblea internacional juvenil">
+        <div class="sun-disc"></div>
+        <div class="un-building">
+          <div class="building-top"></div>
+          <div class="building-windows"></div>
+        </div>
+        <div class="globe-orbit orbit-one"></div>
+        <div class="globe-orbit orbit-two"></div>
+        <div class="globe">
+          <span>🌎</span>
+        </div>
+        <div class="people-row" aria-hidden="true">
+          <i class="person p1"></i><i class="person p2"></i><i class="person p3"></i><i class="person p4"></i><i class="person p5"></i>
+        </div>
+        <div class="floating-tag tag-a">5 dilemas</div>
+        <div class="floating-tag tag-b">13 PA</div>
+        <div class="floating-tag tag-c">2035</div>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE JUEGO -->
+    <section class="screen game-screen" id="gameScreen" aria-live="polite">
+      <aside class="dashboard" aria-label="Panel de indicadores">
+        <div class="delegate-card">
+          <div class="avatar" aria-hidden="true">🗣️</div>
+          <div>
+            <span class="mini-label">REPRESENTANTE</span>
+            <strong id="delegateName">Delegado/a</strong>
+            <small id="delegateRegion">Región</small>
+          </div>
+        </div>
+
+        <div class="year-block">
+          <span>AÑO</span>
+          <strong id="currentYear">2027</strong>
+          <div class="round-dots" id="roundDots" aria-label="Progreso del juego"></div>
+        </div>
+
+        <div class="action-points">
+          <div class="action-points-header">
+            <span>Puntos de acción</span>
+            <strong><span id="actionPoints">13</span> PA</strong>
+          </div>
+          <p>Las políticas más ambiciosas requieren más negociación.</p>
+        </div>
+
+        <div class="metrics" id="metricsPanel">
+          <div class="metric" data-metric="climate">
+            <div class="metric-head"><span>🌍 Clima</span><b id="metricClimate">45</b></div>
+            <div class="meter"><i id="barClimate" style="width:45%"></i></div>
+          </div>
+          <div class="metric" data-metric="equity">
+            <div class="metric-head"><span>⚖️ Equidad</span><b id="metricEquity">50</b></div>
+            <div class="meter"><i id="barEquity" style="width:50%"></i></div>
+          </div>
+          <div class="metric" data-metric="support">
+            <div class="metric-head"><span>🤝 Apoyo social</span><b id="metricSupport">55</b></div>
+            <div class="meter"><i id="barSupport" style="width:55%"></i></div>
+          </div>
+          <div class="metric" data-metric="economy">
+            <div class="metric-head"><span>📈 Viabilidad</span><b id="metricEconomy">60</b></div>
+            <div class="meter"><i id="barEconomy" style="width:60%"></i></div>
+          </div>
+        </div>
+
+        <div class="dashboard-note">
+          <span aria-hidden="true">💡</span>
+          <p>No alcanza con mejorar un indicador: una agenda global necesita equilibrio.</p>
+        </div>
+      </aside>
+
+      <div class="decision-stage">
+        <div class="stage-topline">
+          <span class="situation-count" id="situationCount">SITUACIÓN 1 DE 5</span>
+          <span class="topic-pill" id="topicPill">ENERGÍA</span>
+        </div>
+
+        <article class="situation-card" id="situationCard">
+          <div class="situation-visual" id="situationVisual" aria-hidden="true">
+            <span class="visual-emoji" id="visualEmoji">☀️</span>
+            <div class="visual-lines"></div>
+          </div>
+          <div class="situation-content">
+            <p class="breaking">ALERTA EN LA CUMBRE</p>
+            <h2 id="situationTitle">Una ola de calor pone en jaque a la energía</h2>
+            <p id="situationText"></p>
+            <div class="briefing" id="briefing"></div>
+          </div>
+        </article>
+
+        <section class="choice-section" aria-labelledby="choiceHeading">
+          <div class="choice-heading-row">
+            <div>
+              <p class="eyebrow dark">NEGOCIACIÓN</p>
+              <h3 id="choiceHeading">¿Qué propuesta vas a defender?</h3>
+            </div>
+            <span class="hint">Elegí una opción</span>
+          </div>
+          <div class="choice-grid" id="choices"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CONSECUENCIA -->
+    <section class="screen outcome-screen" id="outcomeScreen" aria-live="assertive">
+      <div class="outcome-wrap">
+        <div class="outcome-kicker">CONSECUENCIA</div>
+        <div class="outcome-icon" id="outcomeIcon" aria-hidden="true">📰</div>
+        <h2 id="outcomeHeadline"></h2>
+        <p id="outcomeText"></p>
+
+        <div class="impact-grid" id="impactGrid"></div>
+
+        <div class="reflection-card">
+          <span aria-hidden="true">🧠</span>
+          <p id="reflectionText"></p>
+        </div>
+
+        <button class="primary-btn" id="continueBtn" type="button">Continuar la cumbre <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="screen result-screen" id="resultScreen">
+      <div class="result-hero">
+        <p class="eyebrow">RESOLUCIÓN FINAL · 2035</p>
+        <h2 id="resultTitle">Coalición transformadora</h2>
+        <p id="resultSummary"></p>
+
+        <div class="score-ring" id="scoreRing" aria-label="Puntaje de equilibrio">
+          <span id="finalScore">0</span>
+          <small>/100</small>
+        </div>
+      </div>
+
+      <div class="result-content">
+        <section class="final-metrics" aria-label="Indicadores finales">
+          <h3>Tu tablero final</h3>
+          <div class="final-metric-grid" id="finalMetrics"></div>
+        </section>
+
+        <section class="journal-section">
+          <div class="journal-heading">
+            <div>
+              <p class="eyebrow dark">BITÁCORA DIPLOMÁTICA</p>
+              <h3>Tus cinco decisiones</h3>
+            </div>
+            <button class="secondary-btn" id="printBtn" type="button">🖨️ Imprimir</button>
+          </div>
+          <div class="journal" id="journal"></div>
+        </section>
+
+        <div class="final-question">
+          <span aria-hidden="true">🎙️</span>
+          <div>
+            <strong>Para debatir en clase</strong>
+            <p>¿Qué decisión cambiarías después de ver el resultado? ¿Qué actor social podría estar en desacuerdo con tu agenda y por qué?</p>
+          </div>
+        </div>
+
+        <button class="primary-btn restart-btn" id="restartBtn" type="button">Jugar otra estrategia ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    Juego educativo original inspirado en simulaciones de políticas públicas. Los indicadores simplifican problemas complejos para promover debate y argumentación.
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
